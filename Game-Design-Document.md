@@ -20,10 +20,10 @@
 * [Game Objective](#game-objective)
 
 * [Gameplay](#gameplay)
-
 	* [Game Controls](#game-controls)
-
+	* [Game Loop](#game-loop)
 	* [Game Mechanics](#game-mechanics)
+	* [Map](#map)
 
 * [User Interface](#user-interface)
 
@@ -50,13 +50,15 @@ Compete with the friends and drive your way through the race. Protect yourself o
 
 # Unique Selling Point
 
+A racing game that challenges you to learn and use your knowledge
+
 # The Vision of the Game
 
-It’s a gamified open-ended, adaptive learning platform where the player needs to answer the questions given correctly but as fast as they can in order to finish first and win the race. The game will have different kinds of environments and the racing type depends on it, for example, the level could be in the middle of the sea where the player should use a boat or jetski to challenge each other, or maybe the environment could be a desert where the players will have the ability to challenge each other by using specific desert vehicles etc.
+It’s a gamified open-ended, adaptive racing game where at some certain moments the player needs to answer the questions given correctly but as fast as they can in order to receive some boost and win the race. 
 
-Think race win will be played as a multiplayer game to make it more fun and challenging.
+Think Race Win will be played as a multiplayer game to make it more fun and challenging.
 
-The quiz will contain multiple-choice math, history, sports etc. questions where the player needs to answer it, by having a wrong answer the player speed gets slowed down for a set amount of seconds. Every 3+ questions answered correctly in a row the player gets some power-ups as a reward
+The quiz will contain multiple-choice math, history, sports etc. questions where the player needs to answer it. By having a wrong answer the player's speed gets slowed down for a set amount of seconds
 
 # Inspiration
 
@@ -99,20 +101,71 @@ Used to steer during the race phase
 
 Used to answer the questions during the quiz phase
 
+## Game Loop
+
+![Core Game Loop](https://app.code2flow.com/VOFt93udQHNO.svg)
 ## Game Mechanics
 
-### Quiz
+### Main Menu
 
--   Answer the questions as fast as possible by choosing one of the answers available
-    
--   Pick up power-ups during the game randomly and/or after answering correctly few questions in a row
+- Play
+	- [Create room]
+	- [Join room]
+	- Back
+- Settings
+	- Controls
+	- Music
+	- Language
+	- Back
+- Quit
 
-### Race
+### Racing phase
 
-- TBA
+#### Controls
+
+- Accelerate (bool)
+- Brake (bool)
+- Steering (left-right)
+
+#### Mechanics
+
+- **Driving** -- accelerate using the [accelerate] button, when it is not held you [brake]. Press [handbreak] button to engage the handbreak.
+	- **Acceleration** -- by pressing the [accelerate] button you accelerate to a certain [speed] and when you release it -- you slowly decrease the speed
+	- **Handbreak** -- by pressing the [handbreak] button you decrease your speed extremely fast [and slip].
+	- **Steering**
+		- **Slow** -- you drive and rotate in the direction you are aiming
+		- **Fast** -- you strafe into the direction you are aiming
+- **Collision** [with other players] -- when you crash into other vehicle both of you get pushed to the side (imitate a small explosion on the contact point)
+- **Collision** [with the environment] -- when you crash into some obstacle you bounce off of it (in the track's direction).
+-  **Special environment**
+	- Speed-ups
+	- Slow-downs
+	- Bounce pads
+	- Moving obstacles
+
+#### Power-ups
+
+- **Throw a question** -- throws a question to be answered to the closest players in a certain radius. If it is answered correctly the received will continue driving, otherwise will get a slow down for a few seconds
+	- **Force-a-question** -- appears when you stash **2 throw a questions**. Using it will cause everyone except of you to receive an immediate question. Those who answer it correctly will continue driving, others will get a slow down for a few seconds
+- **Force field** -- everyone who you bump into will bounce off of you while you continue to drive normally (juggernaut)
+- **Slippery placeables**
+
+### Quiz phase
+
+Appears in:
+- Qualification (kahoot questions)
+- After each lap/checkpoint take the controls from the player and force them to the pitstop (answer afap)
+- Power-up zone - a part of the track where the large upper part of the screen becomes a question with possible answers visually blending with the track. Choose it by dricing the proper lane, after the end of this zone you will either get the power up or not 
+
+#### Question types
+
+- Choose the correct of four
+	- Calculations
+	- Pictures
+	- Etc.
+- Arrange the puzzle
 
 ###  Multiplayer
-    
 
 -   You can create public games, available for everyone
     
@@ -123,7 +176,6 @@ Used to answer the questions during the quiz phase
 
 ###   Race settings
     
-
 -   You can customize the topics of the questions
     
 -   You can include one or more different topics
@@ -137,22 +189,18 @@ Used to answer the questions during the quiz phase
 -   You can set the maximum number of players
     
 -   You can customize the power-ups
-    
 
-###   Game modes
-    
+## Map
 
--   Synchronized - after the countdown is over everyone receives the same question on their screen. After a few seconds (time to read the question) the possible answers appear and everyone is allowed to choose one of them. After everyone gives their answer, the new question appears and the loop closes
-    
--   Unsynchronized - after the countdown is over everyone receives random questions with the possible answers available right away. (per player) After answering the question after a small cooldown/animation a new question appears on the screen and the loop closes
-    
-###   Power-ups
-    
+### List of maps
 
--   Good Power-ups: multiply your speed by the number mentioned on it e.g.: x2 or x3 etc.
-    
--   Bad Power-ups: slow your speed down and you can’t have the ability to answer under that effect
+- Racing track
+- Mountain road with a lot of hairpin turns
+- Cartoony world
 
+### Power-ups
+
+Appeared randomly
 
 # User Interface
 
