@@ -1,4 +1,5 @@
 
+
 # Contents
 
 * [Team](#team)
@@ -27,16 +28,9 @@
 
 * [User Interface](#user-interface)
 
-* [Audio](#audio)
-
-* [SFX](#sfx)
-
-* [Music](#music)
-
-* [Sounds](#sounds)
-
 * [Minimum System Requirements](#minimum-system-requirements)
-
+	* [Hardware](#hardware)
+	* [Additional requirements](#additional-requirements)
 
 # Team
 
@@ -71,7 +65,7 @@ Everyone 10/16*/18* +
 
 # Platform
 
-Console, PC
+Console, PC, browser
 
 # Game Objective
 
@@ -97,7 +91,7 @@ Used to answer the questions during the quiz phase
 
 Used to steer during the race phase
 
-#### TBA
+#### WASD/ Arrow keys / Mouse
 
 Used to answer the questions during the quiz phase
 
@@ -163,7 +157,6 @@ Appears in:
 	- Calculations
 	- Pictures
 	- Etc.
-- Arrange the puzzle
 
 ###  Multiplayer
 
@@ -200,16 +193,23 @@ Appears in:
 
 ### Power-ups
 
-Appeared randomly
+Appear on predefined places and are respawned after a fixed period of time after picked up
 
 # User Interface
 
-# Audio
-
-# SFX
-
-# Music
-
-# Sounds
+Minimalistic and uncluttered, close to Flat UI style
 
 # Minimum System Requirements
+
+## Hardware
+
+* Workstation or laptop form factor
+* Acces to the Internet
+
+## Additional requirements
+
+Versions of Chrome, Firefox or Safari that are:  
+- WebGL 1.0 or 2.0 capable  
+- HTML 5 standards compliant  
+- 64-bit  
+- WASM capable
